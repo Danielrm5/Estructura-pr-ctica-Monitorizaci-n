@@ -41,3 +41,9 @@ flowchart LR
 - [`configs/prometheus.yml`](./configs/prometheus.yml) — Configuración de *jobs* y *targets* de Prometheus (`sevilla`, `Hanoi`, `Roma`).
 - [`configs/snmp.yml`](./configs/snmp.yml) — Configuración `if_mib` y comunidad `public` para `prometheus-snmp-exporter`.
 - [`configs/grafana-datasource-prometheus.yml`](./configs/grafana-datasource-prometheus.yml) — Provisión del Data Source `Prometheus` en Grafana.
+
+## Scripts de pruebas de estrés
+
+- [`scripts/estres_sevilla.sh`](./scripts/estres_sevilla.sh) — Pruebas de CPU, RAM, disco `/` y red en `sevilla`.
+- [`scripts/estres_hanoi.sh`](./scripts/estres_hanoi.sh) — Pruebas de Apache (`ab`), CPU, RAM, disco `/` y caída controlada de Apache en `Hanoi`.
+- [`scripts/estres_roma.sh`](./scripts/estres_roma.sh) — Pruebas de tráfico HTTPS (`B/s`) y paquetes por segundo (`pps`) sobre `Roma`.
