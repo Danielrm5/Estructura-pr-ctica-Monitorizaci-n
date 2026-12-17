@@ -1,0 +1,42 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          instance: 'sevilla'
+
+  - job_name: 'node'
+    static_configs:
+      - targets: ['localhost:9100']
+        labels:
+          instance: 'sevilla'
+      - targets: ['172.26.2.54:9100']
+        labels:
+          instance: 'Hanoi'
+
+  - job_name: 'apache'
+    static_configs:
+      - targets: ['172.26.2.54:9117']
+        labels:
+          instance: 'Hanoi'
+
+  - job_name: 'pfsense_snmp'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['172.26.2.204']
+    metrics_path: /snmp
+    params:
+      module: [if_mib]
+      auth: [public_v2]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: instance
+        replacement: 'Roma'
+      - target_label: __address__
+        replacement: localhost:9116
